@@ -10,7 +10,6 @@ name: Testsuite
 # or manually via workflow_dispatch. The label is removed once the run is done,
 # so adding it again starts a new run.
 
-# Touch testsuite.yml for notifications
 on:
   pull_request:
     types: [labeled]
