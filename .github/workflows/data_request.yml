@@ -275,6 +275,6 @@ jobs:
         run: |
           [ -n "$ISSUE_NUMBER" ] || exit 0
           gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body \
-            "${DISPATCH_NOTE:+$DISPATCH_NOTE$'\n\n'}Something went wrong during submission of this request, most likely a server that could not be reached (see the [workflow log]($RUN_URL)).\n\nThis is a temporary infrastructure issue on our side, not a problem with your request. Please try again later by writing a comment containing (only) the string **rerun request**, or reach out if this keeps happening."
+            "${DISPATCH_NOTE:+$DISPATCH_NOTE$'\n\n'}Something went wrong during submission of this request, most likely a server that could not be reached (see the [workflow log]($RUN_URL))."$'\n\n'"This is a temporary infrastructure issue on our side, not a problem with your request. Please try again later by writing a comment containing (only) the string **rerun request**, or reach out if this keeps happening."
           gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
             --remove-label submitted --add-label failed
