@@ -261,3 +261,20 @@ jobs:
           disown
           REMOTE
           echo "::notice title=Pipeline launched::Pipeline launched on IACDIPL7."
+
+      # Without this step, a failure before the pipeline takes over (most likely
+      # fog or iacdipl-7 unreachable over SSH) would leave 'submitted' in place,
+      # which blocks every further rerun. JSON errors are reported above.
+      - name: Report status on workflow failure
+        if: (failure() || cancelled()) && !steps.read_json_block.outputs.json_error
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ steps.determine_issue_number.outputs.issue_number }}
+          DISPATCH_NOTE: ${{ steps.determine_issue_number.outputs.dispatch_note }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$ISSUE_NUMBER" ] || exit 0
+          gh issue comment "$ISSUE_NUMBER" --repo "${{ github.repository }}" --body \
+            "${DISPATCH_NOTE:+$DISPATCH_NOTE$'\n\n'}Something went wrong during submission of this request, most likely a server that could not be reached (see the [workflow log]($RUN_URL)). This is a temporary infrastructure issue on our side, not a problem with your request. Please try again later by writing a comment containing (only) the string **rerun request**, or reach out if this keeps happening."
+          gh issue edit "$ISSUE_NUMBER" --repo "${{ github.repository }}" \
+            --remove-label submitted --add-label failed
