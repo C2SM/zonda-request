@@ -117,7 +117,7 @@ if __name__ == "__main__":
         )
 
     output_url = f"https://data.iac.ethz.ch/zonda/{args.run_id}"
-    logs_hint = "" if args.no_logs else f"Please check the [logfiles]({output_url}) for more information.\n\n"
+    logs_hint = "" if args.no_logs else f"Please check the [logfiles]({output_url}) for more information."
 
     if args.success:
         request_name = config["zonda"]["request_name"]
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 
     elif args.failure:
         comment = (
-            f"Something went wrong. {logs_hint}"
+            f"Something went wrong. {logs_hint}\n\n"
             f"If desired, you can rerun this request by writing a comment containing (only) the string **rerun request**. "
             f"Note that you can edit the JSON snippet in the description before rerunning if you want to apply changes/correct errors."
             f"{config_collapsible}"
@@ -143,7 +143,7 @@ if __name__ == "__main__":
 
     elif args.aborted:
         comment = (
-            f"Your request has been aborted. {logs_hint}"
+            f"Your request has been aborted. {logs_hint}\n\n"
             f"If desired, you can rerun this request by writing a comment containing (only) the string **rerun request**. "
             f"Note that you can edit the JSON snippet in the description before rerunning if you want to apply changes/correct errors."
             f"{config_collapsible}"
@@ -152,7 +152,7 @@ if __name__ == "__main__":
 
     elif args.publish_failure:
         comment = (
-            f"Your request was processed, but the result could not be published for download. "
+            f"Your request was processed, but the result could not be published for download.\n\n"
             f"This is a temporary infrastructure issue on our side, not a problem with your request. "
             f"Please try again later by writing a comment containing (only) the string **rerun request**, "
             f"or reach out if this keeps happening."
