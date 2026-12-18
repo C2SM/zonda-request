@@ -81,10 +81,10 @@ class GridManager:
                 logging.info(f"{LOG_INDENTATION_STR*(logging_indentation_level+1)}Created directory \"{self.icontools_dirs[primary_domain_idx]}\".")
 
 
-    def write_icon_gridgen_namelist(self, nesting_group, input_grid_name=None, logging_indentation_level=0):
+    def write_icon_gridgen_namelist(self, nesting_group, input_grid_filename=None, logging_indentation_level=0):
         logging.info(f"{LOG_INDENTATION_STR*logging_indentation_level}Write ICON gridgen namelist.")
 
-        start_from_input_grid = input_grid_name is not None
+        start_from_input_grid = input_grid_filename is not None
 
         primary_domain_id = nesting_group[0]
         primary_domain_idx = primary_domain_id - 1
@@ -112,7 +112,7 @@ class GridManager:
 
         if start_from_input_grid:
             # Input grid settings
-            namelist.append(f"  filename = \"/input_grid/{input_grid_name}\" ")
+            namelist.append(f"  filename = \"/input_grid/{input_grid_filename}\" ")
         else:
             # Base grid settings
             namelist.append(f"  basegrid%grid_root   = {self.globals_config['grid_root']}")
@@ -329,10 +329,10 @@ class GridManager:
         input_grid_path = input_grid_config.get("filepath")
         if not input_grid_path:
             input_grid_institution = input_grid_config.get("institution")
-            input_grid_name = input_grid_config.get("filename")
+            input_grid_filename = input_grid_config.get("filename")
 
-            if input_grid_institution and input_grid_name:
-                input_grid_path = os.path.join(self.institution_input_grids_dir, input_grid_institution, input_grid_name)
+            if input_grid_institution and input_grid_filename:
+                input_grid_path = os.path.join(self.institution_input_grids_dir, input_grid_institution, input_grid_filename)
             else:
                 logging.error( f"Could not retrieve the input grid for domain {domain_id} due to lack of information!\n"
                                f"{LOG_PADDING_ERROR}Please provide at least one of the following:\n"
@@ -393,9 +393,9 @@ class GridManager:
                                   f"Starting the generation of nests." )
 
                     input_grid_dir = self.grid_dirs[primary_domain_idx]
-                    input_grid_name = self.grid_filenames[primary_domain_idx]
+                    input_grid_filename = self.grid_filenames[primary_domain_idx]
 
-                    self.write_icon_gridgen_namelist(nesting_group, input_grid_name=input_grid_name, logging_indentation_level=logging_indentation_level+2)
+                    self.write_icon_gridgen_namelist(nesting_group, input_grid_filename=input_grid_filename, logging_indentation_level=logging_indentation_level+2)
 
                     self.run_icon_gridgen(icontools_dir, input_grid_dir=input_grid_dir, logging_indentation_level=logging_indentation_level+2)
 
