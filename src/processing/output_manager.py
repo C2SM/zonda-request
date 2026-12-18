@@ -83,16 +83,21 @@ class OutputManager:
 
         for domain_id in domain_ids:
             domain_idx = domain_id - 1
+            domain_config = self.domains_config[domain_idx]
 
             current_domain_label = domain_label(domain_id)
 
             icontools_dir = grid_manager.icontools_dirs[domain_idx]
+            grid_source = grid_manager.grid_sources[domain_idx]
 
             if (domain_id == 1) and keep_basegrid_files:
                 self.move_files(os.path.join(icontools_dir, "base_grid.*"), self.data_dir, logging_indentation_level=logging_indentation_level+1)
 
             data_domain_dir = os.path.join(self.data_dir, current_domain_label)
             self.move_files(os.path.join(icontools_dir, f"*{current_domain_label}*.nc"), data_domain_dir, logging_indentation_level=logging_indentation_level+1)
+
+            if (grid_source == "input_grid") and domain_config["input_grid"].get("output_input_grid", False):
+                self.move_files(os.path.join(grid_manager.grid_dirs, grid_manager.grid_filenames), data_domain_dir, copy=True, logging_indentation_level=logging_indentation_level+1)
 
             visualizations_dir = os.path.join(data_domain_dir, self.visualizations_dirname)
             self.move_files(os.path.join(icontools_dir, f"*{current_domain_label}*.html"), visualizations_dir, logging_indentation_level=logging_indentation_level+1)
