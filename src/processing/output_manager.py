@@ -98,9 +98,9 @@ class OutputManager:
             grid_source = grid_manager.grid_sources[domain_idx]
             if (grid_source == "input_grid") and domain_config["input_grid"].get("output_input_grid", False):
                 input_grid_dir = grid_manager.grid_dirs[domain_idx]
-                input_grid_name = grid_manager.grid_filenames[domain_idx]
+                input_grid_filename = grid_manager.grid_filenames[domain_idx]
 
-                self.move_files(os.path.join(input_grid_dir, input_grid_name), data_domain_dir, copy=True, logging_indentation_level=logging_indentation_level+1)
+                self.move_files(os.path.join(input_grid_dir, input_grid_filename), data_domain_dir, copy=True, logging_indentation_level=logging_indentation_level+1)
 
             visualizations_dir = os.path.join(data_domain_dir, self.visualizations_dirname)
             self.move_files(os.path.join(icontools_dir, f"*{current_domain_label}*.html"), visualizations_dir, logging_indentation_level=logging_indentation_level+1)
